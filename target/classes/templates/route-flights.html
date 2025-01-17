@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::title}, ~{::section})}"
+>
+  <head>
+    <title>Search Flights by Route</title>
+  </head>
+  <body>
+    <section>
+      <h2>Search Flights by Route</h2>
+
+      <form class="search-form" method="get" action="/flights/route">
+        <div class="row">
+          <div class="col-md-8">
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control"
+                name="origin"
+                th:value="${currentOrigin}"
+                placeholder="Origin airport (e.g., JFK)"
+              />
+              <input
+                type="text"
+                class="form-control"
+                name="destination"
+                th:value="${currentDestination}"
+                placeholder="Destination airport (e.g., LAX)"
+              />
+              <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div th:if="${flights != null}">
+        <div th:if="${flights.empty}" class="alert alert-info">
+          No flights found from <span th:text="${currentOrigin}"></span> to
+          <span th:text="${currentDestination}"></span>
+        </div>
+
+        <div th:if="${!flights.empty}">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Carrier</th>
+                <th>Flight</th>
+                <th>Departure Time</th>
+                <th>Arrival Time</th>
+                <th>Duration (min)</th>
+                <th>Distance</th>
+                <th>Delay (min)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="flight : ${flights}">
+                <td th:text="${flight.carrier}"></td>
+                <td th:text="${flight.flight}"></td>
+                <td th:text="${flight.depTime}"></td>
+                <td th:text="${flight.arrTime}"></td>
+                <td th:text="${flight.airTime}"></td>
+                <td th:text="${flight.distance}"></td>
+                <td th:text="${flight.depDelay}"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Pagination -->
+          <nav th:if="${flights.totalPages > 1}">
+            <ul class="pagination">
+              <li
+                class="page-item"
+                th:classappend="${flights.first ? 'disabled' : ''}"
+              >
+                <a
+                  class="page-link"
+                  th:href="@{/flights/route(origin=${currentOrigin}, destination=${currentDestination}, page=${flights.number - 1})}"
+                  >Previous</a
+                >
+              </li>
+              <li
+                class="page-item"
+                th:each="pageNum : ${#numbers.sequence(0, flights.totalPages - 1)}"
+                th:classappend="${pageNum == flights.number ? 'active' : ''}"
+              >
+                <a
+                  class="page-link"
+                  th:href="@{/flights/route(origin=${currentOrigin}, destination=${currentDestination}, page=${pageNum})}"
+                  th:text="${pageNum + 1}"
+                ></a>
+              </li>
+              <li
+                class="page-item"
+                th:classappend="${flights.last ? 'disabled' : ''}"
+              >
+                <a
+                  class="page-link"
+                  th:href="@{/flights/route(origin=${currentOrigin}, destination=${currentDestination}, page=${flights.number + 1})}"
+                  >Next</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
