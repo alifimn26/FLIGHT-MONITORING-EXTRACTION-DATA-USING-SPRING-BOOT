@@ -14,6 +14,9 @@
       In the fast-moving digital world of today, real-time data processing has become essential for keeping up the competitive edge of such industries as finance, e-commerce, healthcare, and telecommunications.
    
    2. Problem Statement (from articles or newspaper or social media)
+
+      Real-time processing of data may be done in several ways. However, the major challenges while handling high-velocity data, low latency, quality, and accuracy in data, scalability, events due to complexity, and security or privacy.
+   
    3. Main objective
    4. Methodology
    5. Result
