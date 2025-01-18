@@ -18,7 +18,13 @@
       However, implementing real-time data processing presents several challenges, including managing high data velocity, ensuring low latency, maintaining data quality and accuracy, achieving scalability, processing complex events, and addressing security and privacy concerns.
    
    3. Main objective
+
+   The project is mainly aimed at designing and implementing a real-time data extraction monitoring system using Spring Boot, which will be efficient in handling large datasets and capable of providing real-time data extraction from different sources. This will also cater to real-time monitoring of API health and performance by using a Telegram Bot, along with hassle-free deployment using Docker.
+      
    4. Methodology
+
+      The project involves selecting a dataset of over 1000 records, loading it into a MySQL database, and adding date_created and date_updated columns. Using Spring Boot, three APIs will be developed to interact with the data and support efficient paging. The main application will fetch updated data periodically using Spring Batch, processing it every minute and recording extraction times. A Telegram Bot will monitor API status and notify users of issues. All components will be containerized and deployed using Docker for seamless and scalable operation.
+      
    5. Result
    6. Conclusion
 
