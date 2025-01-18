@@ -10,6 +10,10 @@
 ## Title of your application (a unique title)
 ## Abstract (in 300 words)
    1. Background
+
+      In the fast-moving digital world of today, real-time data processing has become essential       for keeping up the competitive edge of such industries as finance, e-commerce,          
+      healthcare, and telecommunications.
+   
    2. Problem Statement (from articles or newspaper or social media)
    3. Main objective
    4. Methodology
