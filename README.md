@@ -15,7 +15,7 @@
    
    2. Problem Statement (from articles or newspaper or social media)
 
-      To address these challenges, this project aims to develop a Real-Time Data Extraction Monitoring System using Spring Boot. The system will integrate multiple APIs, handle large datasets efficiently through pagination, and provide real-time monitoring capabilities. 
+      However, implementing real-time data processing presents several challenges, including managing high data velocity, ensuring low latency, maintaining data quality and accuracy, achieving scalability, processing complex events, and addressing security and privacy concerns.
    
    3. Main objective
    4. Methodology
@@ -29,6 +29,11 @@
 ## User manual for installing your application on AWS (Bonus 5%)
 ## Result/Output (Screenshot of the output)
 ## References (Not less than 20)
+
+   Mark, & Mark. (2024, September 27). Real-Time data processing: challenges and solutions. Royal Earn. https://royalearn.org/real-time-data-processing-challenges-and-solutions/?utm_source=chatgpt.com
+
+   GeeksforGeeks. (2024, August 25). RealTime Data Processing: Challenges and solutions for streaming data. GeeksforGeeks. https://www.geeksforgeeks.org/real-time-data-processing-challenges-and-solutions-for-streaming-data/?utm_source=chatgpt.com
+   
 ## Youtube Presentation (10%)
 ## Link for the Dataset
 
