@@ -26,7 +26,11 @@
       The project involves selecting a dataset of over 1000 records, loading it into a MySQL database, and adding date_created and date_updated columns. Using Spring Boot, three APIs will be developed to interact with the data and support efficient paging. The main application will fetch updated data periodically using Spring Batch, processing it every minute and recording extraction times. A Telegram Bot will monitor API status and notify users of issues. All components will be containerized and deployed using Docker for seamless and scalable operation.
       
    6. Result
+
+      It has handled large sets of data using Spring Boot and Spring Batch, achieving real-time data extraction and minute-by-minute updates. Integration of Telegram Bot ensured API health monitoring, while Docker enabled seamless and scalable deployment.
+   
    7. Conclusion
+      This project showcases a formidable solution for real-time data processing and monitoring, hence addressing the challenges of scalability, latency, and reliability, among other potential improvements that might include advanced analytics, machine learning integration, and security features.
 
 ## System Architecture (MUST be included in your presentation)
 ## UML Class Diagram
