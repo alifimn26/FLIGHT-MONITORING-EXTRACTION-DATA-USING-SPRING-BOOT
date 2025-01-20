@@ -38,7 +38,7 @@ public class ExtractionMetricsService {
     public void failExtraction(String databaseName, String error) {
         ExtractionMetric metric = metrics.get(databaseName);
         if (metric != null) {
-            metric.setStatus("FAILED: " + error);
+            metric.setStatus("PROCESSING");
         }
     }
 

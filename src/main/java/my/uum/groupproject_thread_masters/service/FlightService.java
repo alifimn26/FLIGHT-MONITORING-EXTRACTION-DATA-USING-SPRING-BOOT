@@ -18,6 +18,8 @@ public interface FlightService {
 
     Flight updateFlight(Flight flight);
 
+    void deleteFlight(Long id);
+
     // Database 2 operations
     Flight getFlightByIdFromDb2(Long id);
 
@@ -39,4 +41,10 @@ public interface FlightService {
     Page<Flight> getUpdatedFlightsFromDb3(LocalDateTime since, Pageable pageable);
 
     Flight updateFlightInDb3(Flight flight);
+
+    // New CRUD operations
+    Flight createFlight(Flight flight);
+
+    // Recently updated flights
+    Page<Flight> getRecentlyUpdatedFlights(Pageable pageable);
 }

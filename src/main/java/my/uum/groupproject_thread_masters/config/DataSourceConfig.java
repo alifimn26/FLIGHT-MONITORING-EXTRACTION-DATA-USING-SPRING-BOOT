@@ -22,8 +22,8 @@ public class DataSourceConfig {
 
     private Map<String, Object> getJpaProperties() {
         Map<String, Object> properties = new HashMap<>();
-        properties.put("hibernate.hbm2ddl.auto", "none");
-        properties.put("hibernate.dialect", "org.hibernate.dialect.MySQL8Dialect");
+        properties.put("hibernate.hbm2ddl.auto", "update");
+        properties.put("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
         properties.put("hibernate.show_sql", "true");
         properties.put("hibernate.format_sql", "true");
         return properties;
@@ -98,29 +98,21 @@ public class DataSourceConfig {
     @Primary
     @Bean(name = "transactionManager")
     public PlatformTransactionManager transactionManager() {
-        JpaTransactionManager transactionManager = new JpaTransactionManager();
-        transactionManager.setEntityManagerFactory(entityManagerFactory().getObject());
-        return transactionManager;
+        return new DataSourceTransactionManager(dataSource());
     }
 
     @Bean(name = "db1TransactionManager")
     public PlatformTransactionManager db1TransactionManager() {
-        JpaTransactionManager transactionManager = new JpaTransactionManager();
-        transactionManager.setEntityManagerFactory(db1EntityManagerFactory().getObject());
-        return transactionManager;
+        return new JpaTransactionManager(db1EntityManagerFactory().getObject());
     }
 
     @Bean(name = "db2TransactionManager")
     public PlatformTransactionManager db2TransactionManager() {
-        JpaTransactionManager transactionManager = new JpaTransactionManager();
-        transactionManager.setEntityManagerFactory(db2EntityManagerFactory().getObject());
-        return transactionManager;
+        return new JpaTransactionManager(db2EntityManagerFactory().getObject());
     }
 
     @Bean(name = "db3TransactionManager")
     public PlatformTransactionManager db3TransactionManager() {
-        JpaTransactionManager transactionManager = new JpaTransactionManager();
-        transactionManager.setEntityManagerFactory(db3EntityManagerFactory().getObject());
-        return transactionManager;
+        return new JpaTransactionManager(db3EntityManagerFactory().getObject());
     }
 }

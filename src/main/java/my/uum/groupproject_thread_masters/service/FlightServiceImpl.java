@@ -7,10 +7,12 @@ import my.uum.groupproject_thread_masters.repository.FlightDb2Repository;
 import my.uum.groupproject_thread_masters.repository.FlightDb3Repository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 @Service
 @RequiredArgsConstructor
@@ -45,7 +47,14 @@ public class FlightServiceImpl implements FlightService {
     @Override
     @Transactional
     public Flight updateFlight(Flight flight) {
+        flight.setDateUpdated(LocalDateTime.now());
         return flightRepository.save(flight);
+    }
+
+    @Override
+    @Transactional
+    public void deleteFlight(Long id) {
+        flightRepository.deleteById(id);
     }
 
     // Database 2 operations
@@ -73,6 +82,7 @@ public class FlightServiceImpl implements FlightService {
     @Override
     @Transactional
     public Flight updateFlightInDb2(Flight flight) {
+        flight.setDateUpdated(LocalDateTime.now());
         return flightDb2Repository.save(flight);
     }
 
@@ -101,6 +111,24 @@ public class FlightServiceImpl implements FlightService {
     @Override
     @Transactional
     public Flight updateFlightInDb3(Flight flight) {
+        flight.setDateUpdated(LocalDateTime.now());
         return flightDb3Repository.save(flight);
+    }
+
+    // New CRUD operations
+    @Override
+    @Transactional
+    public Flight createFlight(Flight flight) {
+        flight.setDateCreated(LocalDateTime.now());
+        flight.setDateUpdated(LocalDateTime.now());
+        return flightRepository.save(flight);
+    }
+
+    // Recently updated flights
+    @Override
+    public Page<Flight> getRecentlyUpdatedFlights(Pageable pageable) {
+        // Get flights updated in the last 24 hours
+        LocalDateTime oneDayAgo = LocalDateTime.now().minus(24, ChronoUnit.HOURS);
+        return flightRepository.findByDateUpdatedGreaterThan(oneDayAgo, pageable);
     }
 }

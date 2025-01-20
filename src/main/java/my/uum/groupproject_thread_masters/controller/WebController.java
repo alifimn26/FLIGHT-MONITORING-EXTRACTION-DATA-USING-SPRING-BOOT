@@ -11,6 +11,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDateTime;
+
 @Controller
 @RequiredArgsConstructor
 public class WebController {
@@ -30,6 +32,22 @@ public class WebController {
         model.addAttribute("totalRecords", totalRecords);
     }
 
+    @GetMapping("/updated-flights")
+    public String updatedFlights(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+        // Add metrics to model
+        addMetricsToModel(model);
+
+        // Get flights updated in the last 24 hours
+        LocalDateTime since = LocalDateTime.now().minusHours(24);
+        Page<Flight> flights = flightService.getUpdatedFlights(since, PageRequest.of(page, 10));
+        model.addAttribute("flights", flights);
+        model.addAttribute("searchType", "updated");
+        model.addAttribute("currentTime", LocalDateTime.now());
+        return "index";
+    }
+
     @GetMapping("/")
     public String home(
             @RequestParam(required = false) Long id,
@@ -44,10 +62,15 @@ public class WebController {
         if (id != null) {
             try {
                 Flight flight = flightService.getFlightById(id);
-                model.addAttribute("singleFlight", flight);
+                Page<Flight> flightPage = new org.springframework.data.domain.PageImpl<>(
+                        java.util.Arrays.asList(flight),
+                        PageRequest.of(0, 1),
+                        1);
+                model.addAttribute("flights", flightPage);
                 model.addAttribute("searchType", "id");
             } catch (RuntimeException e) {
                 model.addAttribute("error", "Flight not found with ID: " + id);
+                model.addAttribute("flights", null);
             }
             return "index";
         }

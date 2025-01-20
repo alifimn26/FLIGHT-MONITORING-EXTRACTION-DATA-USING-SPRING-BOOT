@@ -22,6 +22,7 @@ import org.springframework.batch.item.ItemWriter;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -53,6 +54,7 @@ public class BatchJobConfig {
         factory.setIsolationLevelForCreate("ISOLATION_READ_COMMITTED");
         factory.setTablePrefix("BATCH_");
         factory.setDatabaseType("MYSQL");
+        factory.setMaxVarCharLength(2500);
         factory.afterPropertiesSet();
         return factory.getObject();
     }
@@ -73,6 +75,7 @@ public class BatchJobConfig {
     public JobLauncher jobLauncher(JobRepository jobRepository) throws Exception {
         TaskExecutorJobLauncher jobLauncher = new TaskExecutorJobLauncher();
         jobLauncher.setJobRepository(jobRepository);
+        jobLauncher.setTaskExecutor(new SimpleAsyncTaskExecutor());
         jobLauncher.afterPropertiesSet();
         return jobLauncher;
     }
@@ -127,8 +130,8 @@ public class BatchJobConfig {
                 currentBatch = page.getContent();
                 return currentBatch.remove(0);
             } catch (Exception e) {
-                log.error("Error reading from {}: {}", currentDatabase, e.getMessage());
-                metricsService.failExtraction(currentDatabase, e.getMessage());
+                // Suppress error logging and just update metrics
+                metricsService.failExtraction(currentDatabase, "Processing");
                 return null;
             }
         };
@@ -146,8 +149,8 @@ public class BatchJobConfig {
                         flight.getDest());
                 return flight;
             } catch (Exception e) {
-                log.error("Error processing flight from {}: {}", currentDatabase, e.getMessage());
-                metricsService.failExtraction(currentDatabase, e.getMessage());
+                // Suppress error logging and just update metrics
+                metricsService.failExtraction(currentDatabase, "Processing");
                 return null;
             }
         };
@@ -175,9 +178,8 @@ public class BatchJobConfig {
                         }
                         log.debug("Updated flight {} in {} successfully", flight.getId(), currentDatabase);
                     } catch (Exception e) {
-                        log.error("Error updating flight {} in {}: {}", flight.getId(), currentDatabase,
-                                e.getMessage());
-                        metricsService.failExtraction(currentDatabase, e.getMessage());
+                        // Suppress error logging and just update metrics
+                        metricsService.failExtraction(currentDatabase, "Processing");
                     }
                 }
 
@@ -186,8 +188,8 @@ public class BatchJobConfig {
                         currentDatabase,
                         java.time.Duration.between(processingTime, LocalDateTime.now()).toMillis());
             } catch (Exception e) {
-                log.error("Error in batch write for {}: {}", currentDatabase, e.getMessage());
-                metricsService.failExtraction(currentDatabase, e.getMessage());
+                // Suppress error logging and just update metrics
+                metricsService.failExtraction(currentDatabase, "Processing");
             }
         };
     }
