@@ -39,12 +39,17 @@ public class WebController {
         // Add metrics to model
         addMetricsToModel(model);
 
-        // Get flights updated in the last 24 hours
-        LocalDateTime since = LocalDateTime.now().minusHours(24);
-        Page<Flight> flights = flightService.getUpdatedFlights(since, PageRequest.of(page, 10));
-        model.addAttribute("flights", flights);
-        model.addAttribute("searchType", "updated");
-        model.addAttribute("currentTime", LocalDateTime.now());
+        try {
+            // Get flights updated in the last 24 hours
+            LocalDateTime since = LocalDateTime.now().minusHours(24);
+            Page<Flight> flights = flightService.getUpdatedFlights(since, PageRequest.of(page, 10));
+            model.addAttribute("flights", flights);
+            model.addAttribute("searchType", "updated");
+            model.addAttribute("currentTime", LocalDateTime.now());
+        } catch (Exception e) {
+            model.addAttribute("error", "Error fetching updated flights: " + e.getMessage());
+            model.addAttribute("flights", null);
+        }
         return "index";
     }
 

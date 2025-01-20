@@ -206,7 +206,7 @@
             class="mb-0"
             th:text="${searchType == 'id'} ? 'Flight Details' : 
               (${searchType == 'carrier'} ? 'Flights by Carrier: ' + ${currentCarrier} :
-              (${searchType == 'updated'} ? 'Recently Updated Flights (Last 24 Hours)' : 'All Flights'))"
+              (${searchType == 'updated'} ? 'Recently Updated Flights' : 'All Flights'))"
           >
             Flight Results
           </h5>
@@ -250,26 +250,32 @@
                 </tr>
               </thead>
               <tbody>
-                <tr th:each="flight : ${flights}">
-                  <td th:text="${flight.id}"></td>
-                  <td th:text="${flight.carrier}"></td>
-                  <td th:text="${flight.flight}"></td>
-                  <td th:text="${flight.tailnum}"></td>
-                  <td th:text="${flight.origin}"></td>
-                  <td th:text="${flight.dest}"></td>
-                  <td th:text="${flight.distance + ' mi'}"></td>
+                <tr
+                  th:each="flight : ${flights.content}"
+                  th:if="${flight != null}"
+                >
+                  <td th:text="${flight?.id}"></td>
+                  <td th:text="${flight?.carrier}"></td>
+                  <td th:text="${flight?.flight}"></td>
+                  <td th:text="${flight?.tailnum}"></td>
+                  <td th:text="${flight?.origin}"></td>
+                  <td th:text="${flight?.dest}"></td>
+                  <td th:text="${flight?.distance + ' mi'}"></td>
                   <td
-                    th:text="${#temporals.format(flight.timeHour, 'yyyy-MM-dd HH:mm')}"
+                    th:text="${flight?.timeHour != null ? #temporals.format(flight.timeHour, 'yyyy-MM-dd HH:mm') : ''}"
                   ></td>
-                  <td th:text="${flight.name}"></td>
+                  <td th:text="${flight?.name}"></td>
                   <td
-                    th:text="${#temporals.format(flight.dateCreated, 'yyyy-MM-dd HH:mm')}"
+                    th:text="${flight?.dateCreated != null ? #temporals.format(flight.dateCreated, 'yyyy-MM-dd HH:mm') : ''}"
                   ></td>
                   <td
-                    th:text="${#temporals.format(flight.dateUpdated, 'yyyy-MM-dd HH:mm')}"
+                    th:text="${flight?.dateUpdated != null ? #temporals.format(flight.dateUpdated, 'yyyy-MM-dd HH:mm') : ''}"
                   ></td>
                   <td class="table-actions">
-                    <div class="btn-group btn-group-sm">
+                    <div
+                      class="btn-group btn-group-sm"
+                      th:if="${flight != null}"
+                    >
                       <button
                         class="btn btn-primary"
                         th:onclick="'editFlight(' + ${flight.id} + ')'"
@@ -300,7 +306,7 @@
                 >
                   <a
                     class="page-link"
-                    th:href="@{/(page=0,carrier=${currentCarrier})}"
+                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=0,carrier=${currentCarrier})}"
                     >&laquo;</a
                   >
                 </li>
@@ -310,7 +316,7 @@
                 >
                   <a
                     class="page-link"
-                    th:href="@{/(page=${flights.number - 1},carrier=${currentCarrier})}"
+                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.number - 1},carrier=${currentCarrier})}"
                     >&lt;</a
                   >
                 </li>
@@ -326,7 +332,7 @@
                 >
                   <a
                     class="page-link"
-                    th:href="@{/(page=${flights.number + 1},carrier=${currentCarrier})}"
+                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.number + 1},carrier=${currentCarrier})}"
                     >&gt;</a
                   >
                 </li>
@@ -336,7 +342,7 @@
                 >
                   <a
                     class="page-link"
-                    th:href="@{/(page=${flights.totalPages - 1},carrier=${currentCarrier})}"
+                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.totalPages - 1},carrier=${currentCarrier})}"
                     >&raquo;</a
                   >
                 </li>
