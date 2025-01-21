@@ -41,25 +41,25 @@
 ## Result/Output (Screenshot of the output)
 ## References (Not less than 20)
 
-   Mark, & Mark. (2024, September 27). Real-Time data processing: challenges and solutions. Royal Earn. https://royalearn.org/real-time-data-processing-challenges-and-solutions/?utm_source=chatgpt.com
+1. Mark, & Mark. (2024, September 27). Real-Time data processing: challenges and solutions. Royal Earn. https://royalearn.org/real-time-data-processing-challenges-and-solutions/?utm_source=chatgpt.com
 
-   GeeksforGeeks. (2024, August 25). RealTime Data Processing: Challenges and solutions for streaming data. GeeksforGeeks. https://www.geeksforgeeks.org/real-time-data-processing-challenges-and-solutions-for-streaming-data/?utm_source=chatgpt.com
+2. GeeksforGeeks. (2024, August 25). RealTime Data Processing: Challenges and solutions for streaming data. GeeksforGeeks. https://www.geeksforgeeks.org/real-time-data-processing-challenges-and-solutions-for-streaming-data/?utm_source=chatgpt.com
 
-   Richman, J. (2024, September 25). What is Real-Time Processing (In-depth guide for beginners). Estuary. https://estuary.dev/what-is-real-time-processing/#:~:text=Real%2Dtime%20data%20processing%20refers,the%20most%20recent%20data%20available.
+3. Richman, J. (2024, September 25). What is Real-Time Processing (In-depth guide for beginners). Estuary. https://estuary.dev/what-is-real-time-processing/#:~:text=Real%2Dtime%20data%20processing%20refers,the%20most%20recent%20data%20available.
 
-T, P. (2024, November 23). Building REST API using Spring Boot: A comprehensive guide. Medium. https://medium.com/@pratik.941/building-rest-api-using-spring-boot-a-comprehensive-guide-3e9b6d7a8951
+4. T, P. (2024, November 23). Building REST API using Spring Boot: A comprehensive guide. Medium. https://medium.com/@pratik.941/building-rest-api-using-spring-boot-a-comprehensive-guide-3e9b6d7a8951
 
-Mahoora00135. (2023, September 26). Flights. Kaggle. https://www.kaggle.com/datasets/mahoora00135/flights 
+5. Mahoora00135. (2023, September 26). Flights. Kaggle. https://www.kaggle.com/datasets/mahoora00135/flights 
 
-GeeksforGeeks. (2025, January 2). Spring boot tutorial - learn spring boot. https://www.geeksforgeeks.org/spring-boot/ 
+6. GeeksforGeeks. (2025, January 2). Spring boot tutorial - learn spring boot. https://www.geeksforgeeks.org/spring-boot/ 
 
-Thymeleaf. Tutorial: Thymeleaf + Spring. (n.d.). https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html 
+7. Thymeleaf. Tutorial: Thymeleaf + Spring. (n.d.). https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html 
 
-Spring boot tutorial - javatpoint. www.javatpoint.com. (n.d.). https://www.javatpoint.com/spring-boot-tutorial 
+8. Spring boot tutorial - javatpoint. www.javatpoint.com. (n.d.). https://www.javatpoint.com/spring-boot-tutorial 
 
-Johnston, J. (2024, July 9). What is a crud app and how to build one. Budibase. https://budibase.com/blog/crud-app/ 
+9. Johnston, J. (2024, July 9). What is a crud app and how to build one. Budibase. https://budibase.com/blog/crud-app/ 
 
-Understand port mapping in Docker compose. Warp. (n.d.-b). https://www.warp.dev/terminus/docker-compose-port-mapping?gad_source=1&gclid=Cj0KCQiAhbi8BhDIARIsAJLOluejcN46Jx0QchPahKHoblKovaCwImO6nbiJjaTbjd7ZEuVV4EuMmFUaAlhUEALw_wcB 
+10. Understand port mapping in Docker compose. Warp. (n.d.-b). https://www.warp.dev/terminus/docker-compose-port-mapping?gad_source=1&gclid=Cj0KCQiAhbi8BhDIARIsAJLOluejcN46Jx0QchPahKHoblKovaCwImO6nbiJjaTbjd7ZEuVV4EuMmFUaAlhUEALw_wcB 
    
    
 ## Youtube Presentation (10%)
