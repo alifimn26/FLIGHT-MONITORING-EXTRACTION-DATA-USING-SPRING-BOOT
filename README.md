@@ -47,9 +47,13 @@
 
    Richman, J. (2024, September 25). What is Real-Time Processing (In-depth guide for beginners). Estuary. https://estuary.dev/what-is-real-time-processing/#:~:text=Real%2Dtime%20data%20processing%20refers,the%20most%20recent%20data%20available.
 
-   T, P. (2024, November 23). Building REST API using Spring Boot: A comprehensive guide. Medium. https://medium.com/@pratik.941/building-rest-api-using-spring-boot-a-comprehensive-guide-3e9b6d7a8951
+T, P. (2024, November 23). Building REST API using Spring Boot: A comprehensive guide. Medium. https://medium.com/@pratik.941/building-rest-api-using-spring-boot-a-comprehensive-guide-3e9b6d7a8951
 
+Mahoora00135. (2023, September 26). Flights. Kaggle. https://www.kaggle.com/datasets/mahoora00135/flights 
 
+GeeksforGeeks. (2025, January 2). Spring boot tutorial - learn spring boot. https://www.geeksforgeeks.org/spring-boot/ 
+
+Thymeleaf. Tutorial: Thymeleaf + Spring. (n.d.). https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html 
    
    
 ## Youtube Presentation (10%)
