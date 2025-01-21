@@ -54,6 +54,12 @@ Mahoora00135. (2023, September 26). Flights. Kaggle. https://www.kaggle.com/data
 GeeksforGeeks. (2025, January 2). Spring boot tutorial - learn spring boot. https://www.geeksforgeeks.org/spring-boot/ 
 
 Thymeleaf. Tutorial: Thymeleaf + Spring. (n.d.). https://www.thymeleaf.org/doc/tutorials/3.0/thymeleafspring.html 
+
+Spring boot tutorial - javatpoint. www.javatpoint.com. (n.d.). https://www.javatpoint.com/spring-boot-tutorial 
+
+Johnston, J. (2024, July 9). What is a crud app and how to build one. Budibase. https://budibase.com/blog/crud-app/ 
+
+Understand port mapping in Docker compose. Warp. (n.d.-b). https://www.warp.dev/terminus/docker-compose-port-mapping?gad_source=1&gclid=Cj0KCQiAhbi8BhDIARIsAJLOluejcN46Jx0QchPahKHoblKovaCwImO6nbiJjaTbjd7ZEuVV4EuMmFUaAlhUEALw_wcB 
    
    
 ## Youtube Presentation (10%)
