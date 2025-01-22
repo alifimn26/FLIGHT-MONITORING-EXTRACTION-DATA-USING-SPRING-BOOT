@@ -3,11 +3,43 @@
 [Read the instruction](https://github.com/STIW3054-A232/class-activity-stiw3054/blob/main/GroupProject.md)
 
 ## Group Info:
-1. Matric Number & Name & Photo & Phone Number
-1. Mention who is the leader.
+1. Matric Number: 294556
+2. Name:  MUHAMMAD ALIF IMAN BIN SANUSI
+3. Photo:
+   ![Pic](https://github.com/user-attachments/assets/15f5ff00-58fa-4340-a0b3-e6125590a1f7)
+
+4. Phone Number: 01121020388
+   
+1. Matric Number
+2. Name
+3. Photo
+4. Phone Number
+   
+1. Matric Number
+2. Name
+3. Photo
+4. Phone Number
+   
+1. Matric Number
+2. Name
+3. Photo
+4. Phone Number
+
+1. Matric Number
+2. Name
+3. Photo
+4. Phone Number
+
+1. Matric Number
+2. Name
+3. Photo
+4. Phone Number
+   
+1. Mention who is the leader - MUHAMMAD ALIF IMAN BIN SANUSI (294556)
 1. Other related info (if any)
 
 ## Title of your application (a unique title)
+   FLIGHT REAL-TIME DATA EXTRACTION USING MONITORING SYSTEM SPRING BOOT
 ## Abstract (in 300 words)
    1. Background
 
@@ -35,6 +67,8 @@
 
 ## System Architecture (MUST be included in your presentation)
 ## UML Class Diagram
+   ![PROJ UML CLASS DIAGRAM](https://github.com/user-attachments/assets/83d75920-d018-4f2c-aacf-049558092098)
+
 ## User manual/guideline for system configuration
 ## User manual/guideline for testing the system
 ## User manual for installing your application on AWS (Bonus 5%)
