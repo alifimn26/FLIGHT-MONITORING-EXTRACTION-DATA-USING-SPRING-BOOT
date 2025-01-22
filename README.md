@@ -59,7 +59,11 @@
 
 9. Johnston, J. (2024, July 9). What is a crud app and how to build one. Budibase. https://budibase.com/blog/crud-app/ 
 
-10. Understand port mapping in Docker compose. Warp. (n.d.-b). https://www.warp.dev/terminus/docker-compose-port-mapping?gad_source=1&gclid=Cj0KCQiAhbi8BhDIARIsAJLOluejcN46Jx0QchPahKHoblKovaCwImO6nbiJjaTbjd7ZEuVV4EuMmFUaAlhUEALw_wcB 
+10. Understand port mapping in Docker compose. Warp. (n.d.-b). https://www.warp.dev/terminus/docker-compose-port-mapping?gad_source=1&gclid=Cj0KCQiAhbi8BhDIARIsAJLOluejcN46Jx0QchPahKHoblKovaCwImO6nbiJjaTbjd7ZEuVV4EuMmFUaAlhUEALw_wcB
+
+11. Use multiple compose files. Docker Documentation. (2024b, October 1). https://docs.docker.com/compose/how-tos/multiple-compose-files/
+
+12. How to deploy on Remote Docker hosts with Docker-compose. Docker. (2021, April 23). https://www.docker.com/blog/how-to-deploy-on-remote-docker-hosts-with-docker-compose/ 
    
    
 ## Youtube Presentation (10%)
