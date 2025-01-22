@@ -1,4 +1,4 @@
-package my.uum.groupproject_thread_masters.bot;
+package my.uum.bot;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
