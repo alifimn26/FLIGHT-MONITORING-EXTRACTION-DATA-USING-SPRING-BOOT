@@ -101,6 +101,8 @@
 							<artifactId>lombok</artifactId>
 						</exclude>
 					</excludes>
+					<mainClass>${spring-boot.run.mainClass}</mainClass>
+					<profiles>${spring.profiles.active}</profiles>
 				</configuration>
 			</plugin>
 		</plugins>

@@ -2,6 +2,7 @@ package my.uum.groupproject_thread_masters.controller;
 
 import lombok.RequiredArgsConstructor;
 import my.uum.groupproject_thread_masters.model.Flight;
+import my.uum.groupproject_thread_masters.model.ApiStatus;
 import my.uum.groupproject_thread_masters.service.FlightService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -10,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/flights")
@@ -19,6 +19,51 @@ import java.util.List;
 public class FlightController {
 
     private final FlightService flightService;
+
+    @GetMapping("/health")
+    public ResponseEntity<ApiStatus> healthCheck() {
+        long startTime = System.currentTimeMillis();
+        try {
+            // Test database connection by fetching first page
+            flightService.getAllFlights(PageRequest.of(0, 1));
+
+            long responseTime = System.currentTimeMillis() - startTime;
+
+            ApiStatus status = ApiStatus.builder()
+                    .apiName("Main Flight API")
+                    .status("UP")
+                    .lastChecked(LocalDateTime.now())
+                    .message("API is functioning normally")
+                    .responseTime(responseTime)
+                    .databaseStatus(ApiStatus.DatabaseStatus.builder()
+                            .name("flight_db1")
+                            .isConnected(true)
+                            .message("Database connection successful")
+                            .lastSuccessfulQuery(System.currentTimeMillis())
+                            .build())
+                    .build();
+
+            return ResponseEntity.ok(status);
+        } catch (Exception e) {
+            long responseTime = System.currentTimeMillis() - startTime;
+
+            ApiStatus status = ApiStatus.builder()
+                    .apiName("Main Flight API")
+                    .status("DOWN")
+                    .lastChecked(LocalDateTime.now())
+                    .message("API encountered an error: " + e.getMessage())
+                    .responseTime(responseTime)
+                    .databaseStatus(ApiStatus.DatabaseStatus.builder()
+                            .name("flight_db1")
+                            .isConnected(false)
+                            .message("Database connection failed: " + e.getMessage())
+                            .lastSuccessfulQuery(null)
+                            .build())
+                    .build();
+
+            return ResponseEntity.status(503).body(status);
+        }
+    }
 
     // API 1: Get flight details by ID
     @GetMapping("/{id}")

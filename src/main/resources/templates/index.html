@@ -32,98 +32,6 @@
         <p class="lead">Real-time flight data monitoring and analysis</p>
       </div>
 
-      <!-- Database Extraction Status -->
-      <div class="card mb-4 shadow-sm">
-        <div
-          class="card-header d-flex justify-content-between align-items-center bg-primary text-white"
-        >
-          <h5 class="mb-0">Database Extraction Status</h5>
-          <span class="badge bg-light text-primary"
-            >Auto-updates every 30s</span
-          >
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <!-- Database Status Cards -->
-            <div th:each="entry : ${metrics}" class="col-md-4 mb-3">
-              <div
-                class="card h-100"
-                th:classappend="${entry.value.status == 'COMPLETED'} ? 'border-success' : (${entry.value.status == 'FAILED'} ? 'border-danger' : 'border-warning')"
-              >
-                <div
-                  class="card-header"
-                  th:classappend="${entry.value.status == 'COMPLETED'} ? 'bg-success text-white' : (${entry.value.status == 'FAILED'} ? 'bg-danger text-white' : 'bg-warning')"
-                >
-                  <h6 class="mb-0" th:text="${entry.key}">Database Name</h6>
-                </div>
-                <div class="card-body">
-                  <ul class="list-unstyled mb-0">
-                    <li class="mb-2">
-                      <strong>Status:</strong>
-                      <span th:text="${entry.value.status}">Status</span>
-                    </li>
-                    <li class="mb-2">
-                      <strong>Records:</strong>
-                      <span th:text="${entry.value.recordsExtracted}">0</span>
-                    </li>
-                    <li class="mb-2">
-                      <strong>Last Update:</strong>
-                      <span
-                        th:text="${#temporals.format(entry.value.lastExtractionTime, 'yyyy-MM-dd HH:mm:ss')}"
-                        >Time</span
-                      >
-                    </li>
-                    <li>
-                      <strong>Duration:</strong>
-                      <span
-                        th:text="${entry.value.extractionDurationMs + ' ms'}"
-                        >Duration</span
-                      >
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Total Extraction Statistics -->
-          <div class="row mt-3">
-            <div class="col-12">
-              <div class="card border-info">
-                <div class="card-header bg-info text-white">
-                  <h6 class="mb-0">Total Extraction Statistics</h6>
-                </div>
-                <div class="card-body">
-                  <div class="row">
-                    <div class="col-md-4">
-                      <strong>Total Time:</strong>
-                      <span
-                        th:text="${totalTime != null ? totalTime + ' ms' : 'N/A'}"
-                        >0 ms</span
-                      >
-                    </div>
-                    <div class="col-md-4">
-                      <strong>Total Records:</strong>
-                      <span
-                        th:text="${totalRecords != null ? totalRecords : '0'}"
-                        >0</span
-                      >
-                    </div>
-                    <div class="col-md-4">
-                      <strong>Average Time per Record:</strong>
-                      <span
-                        th:text="${totalRecords != null && totalRecords > 0 && totalTime != null ? (totalTime / totalRecords) + ' ms' : 'N/A'}"
-                        >0 ms</span
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Search Section -->
       <div class="row mb-4">
         <!-- Flight Search by ID -->
@@ -197,157 +105,173 @@
         </div>
       </div>
 
-      <!-- Flight Results Section -->
-      <div class="card shadow-sm">
-        <div
-          class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
-        >
-          <h5
-            class="mb-0"
-            th:text="${searchType == 'id'} ? 'Flight Details' : 
-              (${searchType == 'carrier'} ? 'Flights by Carrier: ' + ${currentCarrier} :
-              (${searchType == 'updated'} ? 'Recently Updated Flights' : 'All Flights'))"
+      <!-- Database Tabs -->
+      <ul class="nav nav-tabs mb-3" id="databaseTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="main-data-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#main-data"
+            type="button"
+            role="tab"
+            aria-controls="main-data"
+            aria-selected="true"
           >
-            Flight Results
-          </h5>
-          <button class="btn btn-light btn-sm" onclick="openAddFlightModal()">
-            <i class="bi bi-plus-circle"></i> Add New Flight
+            Main Data
           </button>
-        </div>
-        <div class="card-body">
-          <!-- Error Message -->
-          <div
-            th:if="${error}"
-            class="alert alert-danger"
-            role="alert"
-            th:text="${error}"
-          ></div>
+        </li>
+      </ul>
 
-          <!-- Flight Results -->
-          <div th:if="${flights != null}" class="table-responsive">
-            <div th:if="${flights.empty}" class="alert alert-info">
-              No flights found for the current search criteria.
+      <!-- Tab Content -->
+      <div class="tab-content" id="databaseTabsContent">
+        <!-- Main Data Tab -->
+        <div
+          class="tab-pane fade show active"
+          id="main-data"
+          role="tabpanel"
+          aria-labelledby="main-data-tab"
+        >
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">Flight Results</h5>
             </div>
+            <div class="card-body">
+              <!-- Error Message -->
+              <div
+                th:if="${error}"
+                class="alert alert-danger"
+                role="alert"
+                th:text="${error}"
+              ></div>
 
-            <table
-              th:if="${!flights.empty}"
-              class="table table-hover table-striped"
-            >
-              <thead class="table-primary">
-                <tr>
-                  <th>ID</th>
-                  <th>Carrier</th>
-                  <th>Flight</th>
-                  <th>Tail Number</th>
-                  <th>Origin</th>
-                  <th>Destination</th>
-                  <th>Distance</th>
-                  <th>Time</th>
-                  <th>Name</th>
-                  <th>Created</th>
-                  <th>Updated</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  th:each="flight : ${flights.content}"
-                  th:if="${flight != null}"
+              <!-- Flight Results -->
+              <div th:if="${flights != null}" class="table-responsive">
+                <div th:if="${flights.empty}" class="alert alert-info">
+                  No flights found for the current search criteria.
+                </div>
+
+                <table
+                  th:if="${!flights.empty}"
+                  class="table table-hover table-striped"
                 >
-                  <td th:text="${flight?.id}"></td>
-                  <td th:text="${flight?.carrier}"></td>
-                  <td th:text="${flight?.flight}"></td>
-                  <td th:text="${flight?.tailnum}"></td>
-                  <td th:text="${flight?.origin}"></td>
-                  <td th:text="${flight?.dest}"></td>
-                  <td th:text="${flight?.distance + ' mi'}"></td>
-                  <td
-                    th:text="${flight?.timeHour != null ? #temporals.format(flight.timeHour, 'yyyy-MM-dd HH:mm') : ''}"
-                  ></td>
-                  <td th:text="${flight?.name}"></td>
-                  <td
-                    th:text="${flight?.dateCreated != null ? #temporals.format(flight.dateCreated, 'yyyy-MM-dd HH:mm') : ''}"
-                  ></td>
-                  <td
-                    th:text="${flight?.dateUpdated != null ? #temporals.format(flight.dateUpdated, 'yyyy-MM-dd HH:mm') : ''}"
-                  ></td>
-                  <td class="table-actions">
-                    <div
-                      class="btn-group btn-group-sm"
+                  <thead class="table-primary">
+                    <tr>
+                      <th>ID</th>
+                      <th>Carrier</th>
+                      <th>Flight</th>
+                      <th>Tail Number</th>
+                      <th>Origin</th>
+                      <th>Destination</th>
+                      <th>Distance</th>
+                      <th>Time</th>
+                      <th>Name</th>
+                      <th>Created</th>
+                      <th>Updated</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="flightTableBody">
+                    <tr
+                      th:each="flight : ${flights.content}"
                       th:if="${flight != null}"
                     >
-                      <button
-                        class="btn btn-primary"
-                        th:onclick="'editFlight(' + ${flight.id} + ')'"
-                      >
-                        <i class="bi bi-pencil"></i> Edit
-                      </button>
-                      <button
-                        class="btn btn-danger"
-                        th:onclick="'deleteFlight(' + ${flight.id} + ')'"
-                      >
-                        <i class="bi bi-trash"></i> Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                      <td th:text="${flight?.id}"></td>
+                      <td th:text="${flight?.carrier}"></td>
+                      <td th:text="${flight?.flight}"></td>
+                      <td th:text="${flight?.tailnum}"></td>
+                      <td th:text="${flight?.origin}"></td>
+                      <td th:text="${flight?.dest}"></td>
+                      <td th:text="${flight?.distance + ' mi'}"></td>
+                      <td
+                        th:text="${flight?.timeHour != null ? #temporals.format(flight.timeHour, 'yyyy-MM-dd HH:mm') : ''}"
+                      ></td>
+                      <td th:text="${flight?.name}"></td>
+                      <td
+                        th:text="${flight?.dateCreated != null ? #temporals.format(flight.dateCreated, 'yyyy-MM-dd HH:mm') : ''}"
+                      ></td>
+                      <td
+                        th:text="${flight?.dateUpdated != null ? #temporals.format(flight.dateUpdated, 'yyyy-MM-dd HH:mm') : ''}"
+                      ></td>
+                      <td class="table-actions">
+                        <div
+                          class="btn-group btn-group-sm"
+                          th:if="${flight != null}"
+                        >
+                          <button
+                            class="btn btn-primary"
+                            th:onclick="'editFlight(' + ${flight.id} + ')'"
+                          >
+                            <i class="bi bi-pencil"></i> Edit
+                          </button>
+                          <button
+                            class="btn btn-danger"
+                            th:onclick="'deleteFlight(' + ${flight.id} + ')'"
+                          >
+                            <i class="bi bi-trash"></i> Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
 
-            <!-- Pagination -->
-            <nav
-              th:if="${flights.totalPages > 1 and searchType != 'id'}"
-              class="mt-3"
-            >
-              <ul class="pagination justify-content-center">
-                <li
-                  class="page-item"
-                  th:classappend="${flights.first ? 'disabled' : ''}"
+                <!-- Pagination -->
+                <nav
+                  th:if="${flights.totalPages > 1 and searchType != 'id'}"
+                  class="mt-3"
                 >
-                  <a
-                    class="page-link"
-                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=0,carrier=${currentCarrier})}"
-                    >&laquo;</a
-                  >
-                </li>
-                <li
-                  class="page-item"
-                  th:classappend="${flights.first ? 'disabled' : ''}"
-                >
-                  <a
-                    class="page-link"
-                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.number - 1},carrier=${currentCarrier})}"
-                    >&lt;</a
-                  >
-                </li>
-                <li class="page-item disabled">
-                  <span class="page-link"
-                    >Page [[${flights.number + 1}]] of
-                    [[${flights.totalPages}]]</span
-                  >
-                </li>
-                <li
-                  class="page-item"
-                  th:classappend="${flights.last ? 'disabled' : ''}"
-                >
-                  <a
-                    class="page-link"
-                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.number + 1},carrier=${currentCarrier})}"
-                    >&gt;</a
-                  >
-                </li>
-                <li
-                  class="page-item"
-                  th:classappend="${flights.last ? 'disabled' : ''}"
-                >
-                  <a
-                    class="page-link"
-                    th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.totalPages - 1},carrier=${currentCarrier})}"
-                    >&raquo;</a
-                  >
-                </li>
-              </ul>
-            </nav>
+                  <ul class="pagination justify-content-center">
+                    <li
+                      class="page-item"
+                      th:classappend="${flights.first ? 'disabled' : ''}"
+                    >
+                      <a
+                        class="page-link"
+                        th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=0,carrier=${currentCarrier})}"
+                        >&laquo;</a
+                      >
+                    </li>
+                    <li
+                      class="page-item"
+                      th:classappend="${flights.first ? 'disabled' : ''}"
+                    >
+                      <a
+                        class="page-link"
+                        th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.number - 1},carrier=${currentCarrier})}"
+                        >&lt;</a
+                      >
+                    </li>
+                    <li class="page-item disabled">
+                      <span class="page-link"
+                        >Page [[${flights.number + 1}]] of
+                        [[${flights.totalPages}]]</span
+                      >
+                    </li>
+                    <li
+                      class="page-item"
+                      th:classappend="${flights.last ? 'disabled' : ''}"
+                    >
+                      <a
+                        class="page-link"
+                        th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.number + 1},carrier=${currentCarrier})}"
+                        >&gt;</a
+                      >
+                    </li>
+                    <li
+                      class="page-item"
+                      th:classappend="${flights.last ? 'disabled' : ''}"
+                    >
+                      <a
+                        class="page-link"
+                        th:href="@{${searchType == 'updated'} ? '/updated-flights' : '/'(page=${flights.totalPages - 1},carrier=${currentCarrier})}"
+                        >&raquo;</a
+                      >
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -461,57 +385,6 @@
       </div>
     </section>
 
-    <!-- JavaScript for auto-refresh -->
-    <script th:inline="javascript">
-      function refreshMetrics() {
-        fetch("/api/metrics")
-          .then((response) => response.json())
-          .then((data) => {
-            const metricsContainer =
-              document.querySelector(".metrics-container");
-            if (metricsContainer) {
-              // Update metrics display
-              Object.entries(data).forEach(([dbName, metrics]) => {
-                const dbCard = document.querySelector(`[data-db="${dbName}"]`);
-                if (dbCard) {
-                  // Update status
-                  const statusElement = dbCard.querySelector(".status");
-                  if (statusElement) {
-                    statusElement.textContent = metrics.status;
-                    // Update card styling based on status
-                    dbCard.className = `card h-100 border-${
-                      metrics.status === "COMPLETED"
-                        ? "success"
-                        : metrics.status === "FAILED"
-                        ? "danger"
-                        : "warning"
-                    }`;
-                  }
-                  // Update other metrics
-                  const recordsElement = dbCard.querySelector(".records");
-                  if (recordsElement)
-                    recordsElement.textContent = metrics.recordsExtracted;
-
-                  const timeElement = dbCard.querySelector(".last-update");
-                  if (timeElement)
-                    timeElement.textContent = new Date(
-                      metrics.lastExtractionTime
-                    ).toLocaleString();
-
-                  const durationElement = dbCard.querySelector(".duration");
-                  if (durationElement)
-                    durationElement.textContent = `${metrics.extractionDurationMs} ms`;
-                }
-              });
-            }
-          })
-          .catch((error) => console.error("Error refreshing metrics:", error));
-      }
-
-      // Refresh metrics every 30 seconds
-      setInterval(refreshMetrics, 30000);
-    </script>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
       let currentPage = 0;
@@ -522,26 +395,103 @@
         flightModal = new bootstrap.Modal(
           document.getElementById("flightModal")
         );
+
+        // Set initial count from Thymeleaf data if available
+        const flights = /*[[${flights}]]*/ null;
+        if (flights) {
+          updateMainDataCount(flights.totalElements);
+        }
+
+        // Load initial data
         loadFlights();
 
         // Add tab change listener
-        document
-          .getElementById("flightTabs")
-          .addEventListener("shown.bs.tab", function (e) {
-            if (e.target.id === "updated-flights-tab") {
-              loadUpdatedFlights();
-            } else {
+        document.querySelectorAll("#databaseTabs button").forEach((button) => {
+          button.addEventListener("click", function (e) {
+            const tabId = e.target.getAttribute("data-bs-target");
+            if (tabId === "#main-data") {
               loadFlights();
             }
           });
+        });
       });
 
       function loadFlights(page = 0) {
-        fetch(`/api/flights?page=${page}&size=${pageSize}`)
-          .then((response) => response.json())
+        fetch(`/api/flights?page=${page}&size=${pageSize}`, {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+          },
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`Failed to load flights: ${response.status}`);
+            }
+            return response.json();
+          })
           .then((data) => {
-            displayFlights(data, "flightsTableBody");
-            updatePagination(data);
+            // Update the count badge
+            if (data && typeof data.totalElements === "number") {
+              updateMainDataCount(data.totalElements);
+            }
+
+            const tbody = document.getElementById("flightTableBody");
+            if (!tbody) {
+              console.error("Table body not found");
+              return;
+            }
+
+            tbody.innerHTML = "";
+            if (!data.content || data.content.length === 0) {
+              tbody.innerHTML =
+                '<tr><td colspan="12" class="text-center">No flights found</td></tr>';
+              return;
+            }
+
+            data.content.forEach((flight) => {
+              const row = document.createElement("tr");
+              row.innerHTML = `
+                <td>${flight.id || ""}</td>
+                <td>${flight.carrier || ""}</td>
+                <td>${flight.flight || ""}</td>
+                <td>${flight.tailnum || ""}</td>
+                <td>${flight.origin || ""}</td>
+                <td>${flight.dest || ""}</td>
+                <td>${flight.distance ? flight.distance + " mi" : ""}</td>
+                <td>${formatDateTime(flight.timeHour) || ""}</td>
+                <td>${flight.name || ""}</td>
+                <td>${formatDateTime(flight.dateCreated) || ""}</td>
+                <td>${formatDateTime(flight.dateUpdated) || ""}</td>
+                <td class="table-actions">
+                  <div class="btn-group btn-group-sm">
+                    <button class="btn btn-primary" onclick="editFlight(${
+                      flight.id
+                    })">
+                      <i class="bi bi-pencil"></i> Edit
+                    </button>
+                    <button class="btn btn-danger" onclick="deleteFlight(${
+                      flight.id
+                    })">
+                      <i class="bi bi-trash"></i> Delete
+                    </button>
+                  </div>
+                </td>
+              `;
+              tbody.appendChild(row);
+            });
+
+            // Update pagination if needed
+            if (data.totalPages > 1) {
+              updatePagination(data);
+            }
+          })
+          .catch((error) => {
+            console.error("Error loading flights:", error);
+            const tbody = document.getElementById("flightTableBody");
+            if (tbody) {
+              tbody.innerHTML =
+                '<tr><td colspan="12" class="text-center text-danger">Failed to load data</td></tr>';
+            }
           });
       }
 
@@ -553,34 +503,45 @@
           });
       }
 
-      function displayFlights(data, tableId) {
-        const tbody = document.getElementById(tableId);
+      function displayFlights(data) {
+        const tbody = document.querySelector("table tbody");
+        if (!tbody) {
+          console.error("Table body not found");
+          return;
+        }
+
         tbody.innerHTML = "";
 
+        if (!data.content || !Array.isArray(data.content)) {
+          console.error("Invalid flight data:", data);
+          return;
+        }
+
         data.content.forEach((flight) => {
+          console.log("Processing flight:", flight);
           const row = document.createElement("tr");
           row.innerHTML = `
-            <td>${flight.id}</td>
-            <td>${flight.carrier}</td>
-            <td>${flight.flight}</td>
-            <td>${flight.tailnum}</td>
-            <td>${flight.origin}</td>
-            <td>${flight.dest}</td>
-            <td>${flight.distance} mi</td>
-            <td>${formatDateTime(flight.timeHour)}</td>
-            <td>${flight.name}</td>
-            <td>${formatDateTime(flight.dateCreated)}</td>
-            <td>${formatDateTime(flight.dateUpdated)}</td>
+            <td>${flight.id || ""}</td>
+            <td>${flight.carrier || ""}</td>
+            <td>${flight.flight || ""}</td>
+            <td>${flight.tailnum || ""}</td>
+            <td>${flight.origin || ""}</td>
+            <td>${flight.dest || ""}</td>
+            <td>${flight.distance ? flight.distance + " mi" : ""}</td>
+            <td>${formatDateTime(flight.timeHour) || ""}</td>
+            <td>${flight.name || ""}</td>
+            <td>${formatDateTime(flight.dateCreated) || ""}</td>
+            <td>${formatDateTime(flight.dateUpdated) || ""}</td>
             <td class="table-actions">
               <div class="btn-group btn-group-sm">
-                <button class="btn btn-primary" th:attr="onclick='editFlight(' + ${
+                <button class="btn btn-primary" onclick="editFlight(${
                   flight.id
-                } + ')'">
+                })">
                   <i class="bi bi-pencil"></i> Edit
                 </button>
-                <button class="btn btn-danger" th:attr="onclick='deleteFlight(' + ${
+                <button class="btn btn-danger" onclick="deleteFlight(${
                   flight.id
-                } + ')'">
+                })">
                   <i class="bi bi-trash"></i> Delete
                 </button>
               </div>
@@ -658,7 +619,10 @@
       }
 
       function saveFlight() {
-        const id = document.getElementById("flightId").value;
+        // Convert the time input to a proper ISO datetime string
+        const timeInput = document.getElementById("time").value;
+        const timeHour = new Date(timeInput).toISOString();
+
         const flight = {
           carrier: document.getElementById("carrier").value,
           flight: document.getElementById("flightNumber").value,
@@ -666,12 +630,16 @@
           origin: document.getElementById("origin").value,
           dest: document.getElementById("destination").value,
           distance: parseInt(document.getElementById("distance").value),
-          timeHour: document.getElementById("time").value,
+          timeHour: timeHour,
           name: document.getElementById("name").value,
         };
 
+        const id = document.getElementById("flightId").value;
         const method = id ? "PUT" : "POST";
         const url = id ? `/api/flights/${id}` : "/api/flights";
+
+        // Log the request for debugging
+        console.log("Sending flight data:", flight);
 
         fetch(url, {
           method: method,
@@ -680,11 +648,29 @@
           },
           body: JSON.stringify(flight),
         })
-          .then((response) => response.json())
-          .then(() => {
+          .then((response) => {
+            console.log("Response status:", response.status);
+            if (!response.ok) {
+              return response.text().then((text) => {
+                console.error("Error response:", text);
+                throw new Error("Failed to save flight: " + text);
+              });
+            }
+            return response.json();
+          })
+          .then((savedFlight) => {
+            console.log("Flight saved successfully:", savedFlight);
             flightModal.hide();
-            loadFlights(currentPage);
-            loadUpdatedFlights();
+            document.getElementById("flightForm").reset();
+
+            // Wait a short moment before refreshing to ensure the database has updated
+            setTimeout(() => {
+              loadFlights(0);
+            }, 500);
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            alert(error.message);
           });
       }
 
@@ -701,7 +687,22 @@
 
       function formatDateTime(dateTime) {
         if (!dateTime) return "";
-        return new Date(dateTime).toLocaleString();
+        try {
+          const date = new Date(dateTime);
+          if (isNaN(date.getTime())) {
+            console.error("Invalid date:", dateTime);
+            return dateTime;
+          }
+          return date.toLocaleString();
+        } catch (error) {
+          console.error("Error formatting date:", error, dateTime);
+          return dateTime;
+        }
+      }
+
+      // Update the main data count
+      function updateMainDataCount(count) {
+        document.getElementById("mainDataCount").textContent = count;
       }
     </script>
   </body>

@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 @Table(name = "flights")
 public class Flight {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", columnDefinition = "bigint(20)")
     private Long id;
 
