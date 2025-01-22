@@ -66,6 +66,8 @@
        This project showcases a formidable solution for real-time data processing and monitoring, hence addressing the challenges of scalability, latency, and reliability, among other potential improvements that might include advanced analytics, machine learning integration, and security features.
 
 ## System Architecture (MUST be included in your presentation)
+   ![Architecture Diag 2](https://github.com/user-attachments/assets/7f3a24c9-587e-4d35-abfe-4d5d808b82f9)
+
 ## UML Class Diagram
    ![PROJ UML CLASS DIAGRAM](https://github.com/user-attachments/assets/83d75920-d018-4f2c-aacf-049558092098)
 
