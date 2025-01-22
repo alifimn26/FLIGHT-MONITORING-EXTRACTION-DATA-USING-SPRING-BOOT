@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\config\BatchJobConfig.java
 D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\config\DataSourceConfig.java
 D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\controller\ExtractionMetricsController.java
@@ -19,3 +20,21 @@ D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\j
 D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\service\FlightService.java
 D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\service\FlightServiceImpl.java
 D:\UUM\SEMESTER A241\Realtime Programming\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\TemplateMyClassApplication.java
+=======
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\bot\APIMonitorBot.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\config\BatchJobConfig.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\config\DataSourceConfig.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\controller\APIController.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\controller\ExtractionMetricsController.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\controller\FlightController.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\controller\WebController.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\model\Flight.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\repository\FlightDb2Repository.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\repository\FlightDb3Repository.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\repository\FlightRepository.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\scheduler\MultiDbBatchJobScheduler.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\service\ExtractionMetricsService.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\service\FlightService.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\service\FlightServiceImpl.java
+C:\Users\User\groupproject-thread-masters\groupproject-thread-masters\src\main\java\my\uum\groupproject_thread_masters\TemplateMyClassApplication.java
+>>>>>>> da904a7598439959581a6db679bce9cf2ef83fef
