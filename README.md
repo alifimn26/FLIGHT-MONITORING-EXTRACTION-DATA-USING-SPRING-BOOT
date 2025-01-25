@@ -26,8 +26,10 @@
 2. Name: SITI NUR LIYANA BINTI ABDUL HALIM
 3. Photo:
 
-<img src="![photo_2022-01-20_15-14-00 (2)-removebg-preview](https://github.com/user-attachments/assets/142bea42-d13f-478d-8161-1e301a4898f5)" alt="Profile Picture" width="150" height="150">
-
+<div align="center">
+  <img src="![profile](https://github.com/user-attachments/assets/b379a50f-d6ca-41cb-aedc-21942220a914)
+" width="180" height="180">
+</div>
    
 4. Phone Number: 0102949445
 
