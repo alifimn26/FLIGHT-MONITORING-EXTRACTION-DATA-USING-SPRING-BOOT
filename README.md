@@ -49,7 +49,8 @@ Leader
    Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
    
    Photo:
-   ![photo_6100620780904763600_y](https://github.com/user-attachments/assets/a8b5dd48-8bce-445b-b498-49a11e8d9dce)
+   ![photo_6100620780904763600_y (1)](https://github.com/user-attachments/assets/14b01dfa-b82b-46fb-8b99-8d6c8dd133fd)
+
 
    Phone Number:0175519943
 
