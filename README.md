@@ -3,6 +3,8 @@
 [Read the instruction](https://github.com/STIW3054-A232/class-activity-stiw3054/blob/main/GroupProject.md)
 
 ## Group Info:
+
+Leader
 1. Matric Number: 294556
    
    Name:  MUHAMMAD ALIF IMAN BIN SANUSI
@@ -52,8 +54,6 @@
    
    Phone Number
    
-1. Mention who is the leader - MUHAMMAD ALIF IMAN BIN SANUSI (294556)
-1. Other related info (if any)
 
 ## Title of your application (a unique title)
    FLIGHT REAL-TIME DATA EXTRACTION USING MONITORING SYSTEM SPRING BOOT
