@@ -20,10 +20,6 @@ Leader
    
    Photo:
    ![image](https://github.com/user-attachments/assets/f92c036c-4ee8-474b-9ef8-1e35da3d26df)
-
-   ![image](https://github.com/user-attachments/assets/42912def-b189-4daf-8b41-15ec61f6961d)
-
-
    
    Phone Number: 01125711982
    
