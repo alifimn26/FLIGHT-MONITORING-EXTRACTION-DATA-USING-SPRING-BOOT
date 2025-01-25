@@ -28,8 +28,7 @@ Leader
    
    Photo:
 
-   ![Uploading photo_6228557784954287928_y (5).jpg…](https://github.com/user-attachments/assets/15f5ff00-58fa-4340-a0b3-e6125590a1f7)
-
+   ![photo_6228557784954287928_y (5)](https://github.com/user-attachments/assets/c184b811-572b-4230-9a46-a41a3fde2823)
    
    Phone Number: 0183173712
    
