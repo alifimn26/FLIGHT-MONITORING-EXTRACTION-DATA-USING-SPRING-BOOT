@@ -116,7 +116,15 @@ Leader
 
 11. Use multiple compose files. Docker Documentation. (2024b, October 1). https://docs.docker.com/compose/how-tos/multiple-compose-files/
 
-12. How to deploy on Remote Docker hosts with Docker-compose. Docker. (2021, April 23). https://www.docker.com/blog/how-to-deploy-on-remote-docker-hosts-with-docker-compose/ 
+12. How to deploy on Remote Docker hosts with Docker-compose. Docker. (2021, April 23). https://www.docker.com/blog/how-to-deploy-on-remote-docker-hosts-with-docker-compose/
+
+13. Use compose in production. Docker Documentation. (2024b, September 19). https://docs.docker.com/compose/how-tos/production/
+
+14. MySQL documentation. MySQL. (n.d.). https://dev.mysql.com/doc/
+
+15. Khullar, A. (2024, March 25). API design patterns and implementation. Medium. https://medium.com/@amitkhullaar/api-design-patterns-and-implementation-386c6b8946f7
+
+16. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html 
    
    
 ## Youtube Presentation (10%)
