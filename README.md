@@ -40,7 +40,8 @@ Leader
    
    Photo:
 
-   ![pic](https://github.com/user-attachments/assets/840448db-5819-4b53-b4de-b4826e5aaf4f)
+   ![picture](https://github.com/user-attachments/assets/c8528a67-1e21-4785-b2e4-af0c61409b8c)
+
 
    Phone Number: 0102949445
 
