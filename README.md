@@ -129,13 +129,17 @@ Leader
 
 14. MySQL documentation. MySQL. (n.d.). https://dev.mysql.com/doc/
 
-15. Khullar, A. (2024, March 25). API design patterns and implementation. Medium. https://medium.com/@amitkhullaar/api-design-patterns-and-implementation-386c6b8946f7
+15. Thymeleaf. (n.d.). https://www.thymeleaf.org/
 
-16. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html
+16. Spring boot3.4.2. Spring Boot. (n.d.). https://spring.io/projects/spring-boot 
 
-17. MaybeBots. (n.d.). GitHub - MaybeBots/Bot-Status: A telegram bot that check alive status of telegram bots. GitHub. https://github.com/MaybeBots/Bot-Status
+17. Khullar, A. (2024, March 25). API design patterns and implementation. Medium. https://medium.com/@amitkhullaar/api-design-patterns-and-implementation-386c6b8946f7
 
-18. Integrate the Statuscake API with the Telegram Bot API - Pipedream. (n.d.). Pipedream. https://pipedream.com/apps/statuscake/integrations/telegram-bot-api
+18. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html
+
+19. MaybeBots. (n.d.). GitHub - MaybeBots/Bot-Status: A telegram bot that check alive status of telegram bots. GitHub. https://github.com/MaybeBots/Bot-Status
+
+20. Integrate the Statuscake API with the Telegram Bot API - Pipedream. (n.d.). Pipedream. https://pipedream.com/apps/statuscake/integrations/telegram-bot-api
    
    
 ## Youtube Presentation (10%)
