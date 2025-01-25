@@ -26,11 +26,6 @@
 2. Name: SITI NUR LIYANA BINTI ABDUL HALIM
 3. Photo:
 
-<div align="center">
-  <img src="" width="180" height="180">
-</div>
-   ![profile](https://github.com/user-attachments/assets/c7145572-f208-447e-a746-0cdd031782c8)
-
 4. Phone Number: 0102949445
 
 1. Matric Number
