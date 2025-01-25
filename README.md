@@ -46,13 +46,14 @@ Leader
    
    Phone Number:0175519943
 
-6. Matric Number
+6. Matric Number : 288503
     
-   Name
+   Name : NUR IZAH BINTI MUHAMAD NAIM
    
-   Photo
+   Photo : ![formal photo](https://github.com/user-attachments/assets/3896ac95-4045-44b9-b6b2-5c27d3c9a143)
+
    
-   Phone Number
+   Phone Number : 0142452633
    
 
 ## Title of your application (a unique title)
