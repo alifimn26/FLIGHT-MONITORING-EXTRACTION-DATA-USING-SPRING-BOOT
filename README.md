@@ -25,7 +25,9 @@
 1. Matric Number: 292161
 2. Name: SITI NUR LIYANA BINTI ABDUL HALIM
 3. Photo:
-   
+
+<img src="![photo_2022-01-20_15-14-00 (2)-removebg-preview](https://github.com/user-attachments/assets/142bea42-d13f-478d-8161-1e301a4898f5)" alt="Profile Picture" width="150" height="150">
+
    
 4. Phone Number: 0102949445
 
