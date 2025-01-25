@@ -50,7 +50,8 @@ Leader
     
    Name : NUR IZAH BINTI MUHAMAD NAIM
    
-   Photo : ![formal photo](https://github.com/user-attachments/assets/3896ac95-4045-44b9-b6b2-5c27d3c9a143)
+   Photo :
+    ![formal photo](https://github.com/user-attachments/assets/3896ac95-4045-44b9-b6b2-5c27d3c9a143)
 
    
    Phone Number : 0142452633
