@@ -36,8 +36,6 @@ Leader
    
    Photo:
 
-   ![profile](https://github.com/user-attachments/assets/f7371f5f-0d2c-43ab-bc1d-9023253f9981)
-
    
    Phone Number: 0102949445
 
