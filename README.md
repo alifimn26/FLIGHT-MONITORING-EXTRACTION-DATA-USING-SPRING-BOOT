@@ -129,6 +129,8 @@ Leader
 16. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html
 
 17. MaybeBots. (n.d.). GitHub - MaybeBots/Bot-Status: A telegram bot that check alive status of telegram bots. GitHub. https://github.com/MaybeBots/Bot-Status
+
+18. Integrate the Statuscake API with the Telegram Bot API - Pipedream. (n.d.). Pipedream. https://pipedream.com/apps/statuscake/integrations/telegram-bot-api
    
    
 ## Youtube Presentation (10%)
