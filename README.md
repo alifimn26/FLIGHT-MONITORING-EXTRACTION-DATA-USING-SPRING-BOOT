@@ -126,7 +126,9 @@ Leader
 
 15. Khullar, A. (2024, March 25). API design patterns and implementation. Medium. https://medium.com/@amitkhullaar/api-design-patterns-and-implementation-386c6b8946f7
 
-16. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html 
+16. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html
+
+17. MaybeBots. (n.d.). GitHub - MaybeBots/Bot-Status: A telegram bot that check alive status of telegram bots. GitHub. https://github.com/MaybeBots/Bot-Status
    
    
 ## Youtube Presentation (10%)
