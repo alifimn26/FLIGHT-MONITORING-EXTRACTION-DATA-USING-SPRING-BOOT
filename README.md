@@ -27,7 +27,7 @@
 3. Photo:
 
 <div align="center">
-  <img src="![profile](https://github.com/user-attachments/assets/b379a50f-d6ca-41cb-aedc-21942220a914)
+  <img src="(https://github.com/user-attachments/assets/b379a50f-d6ca-41cb-aedc-21942220a914)
 " width="180" height="180">
 </div>
    
