@@ -4,40 +4,40 @@
 
 ## Group Info:
 1. Matric Number: 294556
-2. Name:  MUHAMMAD ALIF IMAN BIN SANUSI
-3. Photo:
+  Name:  MUHAMMAD ALIF IMAN BIN SANUSI
+  Photo:
    ![Pic](https://github.com/user-attachments/assets/15f5ff00-58fa-4340-a0b3-e6125590a1f7)
 
-4. Phone Number: 01121020388
+  Phone Number: 01121020388
 
    
    
-1. Matric Number
-2. Name
-3. Photo
-4. Phone Number
+2. Matric Number
+   Name
+   Photo
+   Phone Number
    
-1. Matric Number
-2. Name
-3. Photo
-4. Phone Number
+3. Matric Number
+   Name
+   Photo
+   Phone Number
    
-1. Matric Number: 292161
-2. Name: SITI NUR LIYANA BINTI ABDUL HALIM
-3. Photo:
+4. Matric Number: 292161
+   Name: SITI NUR LIYANA BINTI ABDUL HALIM
+   Photo:
 
-4. Phone Number: 0102949445
+   Phone Number: 0102949445
 
-1. Matric Number: 291805
-2. Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
-3. Photo:
+5. Matric Number: 291805
+   Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
+   Photo:
    
-4. Phone Number:0175519943
+   Phone Number:0175519943
 
-1. Matric Number
-2. Name
-3. Photo
-4. Phone Number
+6. Matric Number
+   Name
+   Photo
+   Phone Number
    
 1. Mention who is the leader - MUHAMMAD ALIF IMAN BIN SANUSI (294556)
 1. Other related info (if any)
