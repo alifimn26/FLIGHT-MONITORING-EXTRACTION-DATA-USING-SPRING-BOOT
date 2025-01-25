@@ -29,10 +29,10 @@
 4. Phone Number: 0102949445
 
 1. Matric Number: 291805
-2. Name: Nursyuhaida Binti Saipul-Hizam
-3. Photo
+2. Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
+3. Photo:
    
-4. Phone Number
+4. Phone Number:0175519943
 
 1. Matric Number
 2. Name
