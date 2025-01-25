@@ -35,8 +35,10 @@ Leader
    Name: SITI NUR LIYANA BINTI ABDUL HALIM
    
    Photo:
+     <div align="center">
+  <img src="images/WhatsApp Image 2023-06-16 at 14.12.45.jpg" width="180" height="180">
+    </div>
 
-   
    Phone Number: 0102949445
 
 6. Matric Number: 291805
