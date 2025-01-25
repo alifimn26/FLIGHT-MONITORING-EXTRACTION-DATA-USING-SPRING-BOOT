@@ -27,10 +27,10 @@
 3. Photo:
 
 <div align="center">
-  <img src="(https://github.com/user-attachments/assets/b379a50f-d6ca-41cb-aedc-21942220a914)
-" width="180" height="180">
+  <img src="" width="180" height="180">
 </div>
-   
+   ![profile](https://github.com/user-attachments/assets/c7145572-f208-447e-a746-0cdd031782c8)
+
 4. Phone Number: 0102949445
 
 1. Matric Number
