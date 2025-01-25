@@ -35,10 +35,12 @@ Leader
    Name: SITI NUR LIYANA BINTI ABDUL HALIM
    
    Photo:
+   ![WhatsApp Image 2023-06-16 at 14 12 45](https://github.com/user-attachments/assets/bfe69e8f-4762-46dd-a482-191edd54e62c)
+
 
    Phone Number: 0102949445
 
-5. Matric Number: 291805
+6. Matric Number: 291805
    
    Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
    
@@ -46,7 +48,7 @@ Leader
    
    Phone Number:0175519943
 
-6. Matric Number : 288503
+7. Matric Number : 288503
     
    Name : NUR IZAH BINTI MUHAMAD NAIM
    
