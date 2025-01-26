@@ -49,12 +49,14 @@ Leader
    Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
    
    Photo:
-   ![photo_6100620780904763600_y (1)](https://github.com/user-attachments/assets/14b01dfa-b82b-46fb-8b99-8d6c8dd133fd)
+
+   ![WhatsApp Image 2025-01-26 at 17 31 27_bd2facf9 (1)](https://github.com/user-attachments/assets/38fa25ce-4410-43a3-b970-2fa4f4e795e1)
+   
 
 
    Phone Number:0175519943
 
-6. Matric Number : 288503
+7. Matric Number : 288503
     
    Name : NUR IZAH BINTI MUHAMAD NAIM
    
