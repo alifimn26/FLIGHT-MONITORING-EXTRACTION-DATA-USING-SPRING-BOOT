@@ -5,10 +5,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
 @Repository("flightDb3Repository")
+@Transactional(transactionManager = "db3TransactionManager")
 public interface FlightDb3Repository extends JpaRepository<Flight, Long> {
     Page<Flight> findByDateUpdatedGreaterThan(LocalDateTime dateTime, Pageable pageable);
 

@@ -1,0 +1,116 @@
+version: '3.8'
+
+services:
+  # MySQL Databases
+  mysql-db1:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: flight_db1
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_PASSWORD: ""
+    volumes:
+      - mysql_data1:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+
+  mysql-db2:
+    image: mysql:8.0
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: flight_db2
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_PASSWORD: ""
+    volumes:
+      - mysql_data2:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+
+  mysql-db3:
+    image: mysql:8.0
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_DATABASE: flight_db3
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_PASSWORD: ""
+    volumes:
+      - mysql_data3:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Main Application (includes API1)
+  main-app:
+    build:
+      context: .
+      dockerfile: Dockerfile-main
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db1:3306/flight_db1?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_PROFILES_ACTIVE: db1
+      SERVER_PORT: 8080
+    depends_on:
+      mysql-db1:
+        condition: service_healthy
+    restart: always
+
+  # API2 Service
+  flight-api2:
+    build:
+      context: .
+      dockerfile: Dockerfile-api2
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db2:3306/flight_db2?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_PROFILES_ACTIVE: db2
+      SERVER_PORT: 8081
+    depends_on:
+      mysql-db2:
+        condition: service_healthy
+    restart: always
+
+  # API3 Service
+  flight-api3:
+    build:
+      context: .
+      dockerfile: Dockerfile-api3
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db3:3306/flight_db3?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_PROFILES_ACTIVE: db3
+      SERVER_PORT: 8082
+    depends_on:
+      mysql-db3:
+        condition: service_healthy
+    restart: always
+
+volumes:
+  mysql_data1:
+  mysql_data2:
+  mysql_data3: 

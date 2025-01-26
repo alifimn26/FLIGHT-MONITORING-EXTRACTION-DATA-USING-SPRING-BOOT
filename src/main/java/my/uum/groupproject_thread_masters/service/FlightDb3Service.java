@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional(transactionManager = "db3TransactionManager",readOnly = true)
 public class FlightDb3Service {
 
     private final FlightDb3Repository flightDb3Repository;

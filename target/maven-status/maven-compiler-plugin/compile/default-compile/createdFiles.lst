@@ -17,11 +17,9 @@ my\uum\groupproject_thread_masters\model\ApiStatus$DatabaseStatus$DatabaseStatus
 my\uum\groupproject_thread_masters\service\FlightServiceImpl.class
 my\uum\groupproject_thread_masters\model\ApiStatus$DatabaseStatus.class
 my\uum\groupproject_thread_masters\repository\FlightDb2Repository.class
-my\uum\groupproject_thread_masters\bot\APIMonitorBot$1.class
 my\uum\groupproject_thread_masters\service\ExtractionMetricsService.class
 my\uum\groupproject_thread_masters\controller\ExtractionMetricsController.class
 my\uum\groupproject_thread_masters\config\BatchJobConfig.class
-my\uum\groupproject_thread_masters\bot\APIMonitorBot.class
 my\uum\groupproject_thread_masters\config\DataSourceConfig$Db3RepositoryConfig.class
 my\uum\groupproject_thread_masters\controller\FlightDb3Controller.class
 my\uum\groupproject_thread_masters\service\FlightService.class

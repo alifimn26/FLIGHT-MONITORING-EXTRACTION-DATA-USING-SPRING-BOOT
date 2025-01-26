@@ -1,2 +1,2 @@
 @echo off
-java -jar target/groupproject-thread-masters-0.0.1-SNAPSHOT.jar --spring.profiles.active=db2 
+java -Dspring.profiles.active=db2 "-Dserver.port=8081" -jar target/groupproject-thread-masters-0.0.1-SNAPSHOT.jar 
