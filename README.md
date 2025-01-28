@@ -104,6 +104,9 @@ Leader
 ## User manual/guideline for testing the system
 ## User manual for installing your application on AWS (Bonus 5%)
 ## Result/Output (Screenshot of the output)
+  g![Flight Data System - Home - Google Chrome 28_1_2025 10_50_19 PM](https://github.com/user-attachments/assets/4d1d7db4-28de-4c79-8f5a-63517c9c1fe1)
+  ![Flight Data System - Home - Google Chrome 28_1_2025 10_50_52 PM](https://github.com/user-attachments/assets/a59850cb-b083-4732-abd9-ac0069c3a868)
+
 ## References (Not less than 20)
 
 1. Mark, & Mark. (2024, September 27). Real-Time data processing: challenges and solutions. Royal Earn. https://royalearn.org/real-time-data-processing-challenges-and-solutions/?utm_source=chatgpt.com
