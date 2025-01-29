@@ -257,13 +257,14 @@ GET http://localhost:8082/api/db3/flights/health
 ### 4. Telegram Bot Testing
 
 1. Start bot conversation:
+   https://t.me/threadmastersbot
 
    ```
    Search: @threadmastersbot
    Command: /start
    ```
 
-2. Test bot commands:
+3. Test bot commands:
 
    ```
    /status  - Check all API status
@@ -272,7 +273,7 @@ GET http://localhost:8082/api/db3/flights/health
    /db3api  - Check db3 API status
    ```
 
-3. Verify bot responses:
+4. Verify bot responses:
    - Status updates
    - Error notifications
    - Health reports
