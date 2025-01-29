@@ -51,12 +51,15 @@ Leader
    Name: NURSYUHAIDA BINTI SAIPUL-HIZAM
 
    Photo:
-   ![photo_6100620780904763600_y (1)](https://github.com/user-attachments/assets/14b01dfa-b82b-46fb-8b99-8d6c8dd133fd)
+
+   ![WhatsApp Image 2025-01-26 at 17 31 27_bd2facf9 (1)](https://github.com/user-attachments/assets/38fa25ce-4410-43a3-b970-2fa4f4e795e1)
+   
+
 
    Phone Number:0175519943
 
-6. Matric Number : 288503
-
+7. Matric Number : 288503
+    
    Name : NUR IZAH BINTI MUHAMAD NAIM
 
    Photo :  
@@ -298,6 +301,13 @@ GET http://localhost:8082/api/db3/flights/health
 ## User manual for installing your application on AWS (Bonus 5%)
 
 ## Result/Output (Screenshot of the output)
+  g![Flight Data System - Home - Google Chrome 28_1_2025 10_50_19 PM](https://github.com/user-attachments/assets/4d1d7db4-28de-4c79-8f5a-63517c9c1fe1)
+  ![Flight Data System - Home - Google Chrome 28_1_2025 10_50_52 PM](https://github.com/user-attachments/assets/a59850cb-b083-4732-abd9-ac0069c3a868)
+  ![Screenshot 2025-01-29 000251](https://github.com/user-attachments/assets/9dabbe3d-5dc2-4a0c-89f8-7484637a11fa)
+![Screenshot 2025-01-29 000335](https://github.com/user-attachments/assets/68ea302d-3778-442a-89ee-141a6a132486)
+![Screenshot 2025-01-29 000521](https://github.com/user-attachments/assets/48316c80-b5f9-4a95-a544-44e752e94007)
+![Screenshot 2025-01-29 000538](https://github.com/user-attachments/assets/a4373df7-31cf-48e3-af75-0abab0859019)
+![Screenshot 2025-01-29 000556](https://github.com/user-attachments/assets/4ef94bc3-b559-4f52-94ce-9470afb11779)
 
 ## References (Not less than 20)
 
