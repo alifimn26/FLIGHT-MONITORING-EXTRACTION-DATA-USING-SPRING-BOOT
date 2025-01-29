@@ -1,0 +1,6 @@
+# Ignore everything
+*
+
+# Allow target directory and JAR file
+!target/
+!target/flight-monitor-bot-1.0.0.jar 
