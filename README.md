@@ -211,7 +211,14 @@ GET http://localhost:8080/api/flights/carrier/UA
 GET http://localhost:8080/api/flights/health
 ```
 
+
+
 #### 2.2 API2 Service (Port 8081)
+
+###   Start API 2 using command
+```
+java "-Dspring.profiles.active=db2" "-Dserver.port=8081" -jar target/groupproject-thread-masters-0.0.1-SNAPSHOT.jar
+```
 
 ```http
 # Test API2 endpoints
@@ -219,7 +226,13 @@ GET http://localhost:8081/api/db2/flights
 GET http://localhost:8081/api/db2/flights/health
 ```
 
+
+
 #### 2.3 API3 Service (Port 8082)
+### Start API 3 using command
+```
+java "-Dspring.profiles.active=db3" "-Dserver.port=8082" -jar target/groupproject-thread-masters-0.0.1-SNAPSHOT.jar
+```
 
 ```http
 # Test API3 endpoints
