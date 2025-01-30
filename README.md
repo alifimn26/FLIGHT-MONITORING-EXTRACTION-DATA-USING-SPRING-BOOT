@@ -315,13 +315,23 @@ GET http://localhost:8082/api/db3/flights/health
 ## User manual for installing your application on AWS (Bonus 5%)
 
 ## Result/Output (Screenshot of the output)
-  g![Flight Data System - Home - Google Chrome 28_1_2025 10_50_19 PM](https://github.com/user-attachments/assets/4d1d7db4-28de-4c79-8f5a-63517c9c1fe1)
+  ![Flight Data System - Home - Google Chrome 28_1_2025 10_50_19 PM](https://github.com/user-attachments/assets/4d1d7db4-28de-4c79-8f5a-63517c9c1fe1)
   ![Flight Data System - Home - Google Chrome 28_1_2025 10_50_52 PM](https://github.com/user-attachments/assets/a59850cb-b083-4732-abd9-ac0069c3a868)
   ![Screenshot 2025-01-29 000251](https://github.com/user-attachments/assets/9dabbe3d-5dc2-4a0c-89f8-7484637a11fa)
 ![Screenshot 2025-01-29 000335](https://github.com/user-attachments/assets/68ea302d-3778-442a-89ee-141a6a132486)
 ![Screenshot 2025-01-29 000521](https://github.com/user-attachments/assets/48316c80-b5f9-4a95-a544-44e752e94007)
 ![Screenshot 2025-01-29 000538](https://github.com/user-attachments/assets/a4373df7-31cf-48e3-af75-0abab0859019)
 ![Screenshot 2025-01-29 000556](https://github.com/user-attachments/assets/4ef94bc3-b559-4f52-94ce-9470afb11779)
+
+![tele1](https://github.com/user-attachments/assets/7edfdafe-3285-4d13-b04a-6045f5c2d622)
+![tele2](https://github.com/user-attachments/assets/1c46455d-1c8b-4072-856f-d369c509e852)
+![tele3](https://github.com/user-attachments/assets/9a1cd7e8-7784-4c4f-a5c8-3ef12287ce8b)
+![tele4](https://github.com/user-attachments/assets/8870aaed-057c-40b5-a350-5fe0ca293c08)
+![tele6](https://github.com/user-attachments/assets/239b8077-7bdc-4a8a-9fc5-66c247dfef5e)
+
+
+
+
 
 ## References (Not less than 20)
 
