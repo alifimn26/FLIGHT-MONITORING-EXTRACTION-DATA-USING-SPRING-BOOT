@@ -53,13 +53,11 @@ Leader
    Photo:
 
    ![WhatsApp Image 2025-01-26 at 17 31 27_bd2facf9 (1)](https://github.com/user-attachments/assets/38fa25ce-4410-43a3-b970-2fa4f4e795e1)
-   
-
 
    Phone Number:0175519943
 
-7. Matric Number : 288503
-    
+6. Matric Number : 288503
+
    Name : NUR IZAH BINTI MUHAMAD NAIM
 
    Photo :  
@@ -145,7 +143,19 @@ telegram.bot.username=threadmastersbot
 
 ### 3. Docker Configuration
 
-#### 3.1 Container Setup
+#### 3.1 Docker Images
+
+```bash
+# Pull MySQL 8.0 image for databases
+docker pull mysql:8.0
+
+# Pull Spring Boot application images
+docker pull threadmasters/flight-main:latest
+docker pull threadmasters/flight-api2:latest
+docker pull threadmasters/flight-api3:latest
+```
+
+#### 3.2 Container Setup
 
 ```bash
 # Start MySQL containers
@@ -158,7 +168,7 @@ docker ps | grep mysql
 docker-compose up -d main-app flight-api2 flight-api3
 ```
 
-#### 3.2 Port Configuration
+#### 3.3 Port Configuration
 
 - Main Application: 8080
 - API2: 8081
@@ -211,11 +221,10 @@ GET http://localhost:8080/api/flights/carrier/UA
 GET http://localhost:8080/api/flights/health
 ```
 
-
-
 #### 2.2 API2 Service (Port 8081)
 
-###   Start API 2 using command
+### Start API 2 using command
+
 ```
 java "-Dspring.profiles.active=db2" "-Dserver.port=8081" -jar target/groupproject-thread-masters-0.0.1-SNAPSHOT.jar
 ```
@@ -226,10 +235,10 @@ GET http://localhost:8081/api/db2/flights
 GET http://localhost:8081/api/db2/flights/health
 ```
 
-
-
 #### 2.3 API3 Service (Port 8082)
+
 ### Start API 3 using command
+
 ```
 java "-Dspring.profiles.active=db3" "-Dserver.port=8082" -jar target/groupproject-thread-masters-0.0.1-SNAPSHOT.jar
 ```
@@ -264,7 +273,7 @@ GET http://localhost:8082/api/db3/flights/health
    Command: /start
    ```
 
-3. Test bot commands:
+2. Test bot commands:
 
    ```
    /status  - Check all API status
@@ -273,7 +282,7 @@ GET http://localhost:8082/api/db3/flights/health
    /db3api  - Check db3 API status
    ```
 
-4. Verify bot responses:
+3. Verify bot responses:
    - Status updates
    - Error notifications
    - Health reports
@@ -316,26 +325,21 @@ GET http://localhost:8082/api/db3/flights/health
 
 ## Result/Output (Screenshot of the output)
 
-**Web Application**  
-  
-  ![Flight Data System - Home - Google Chrome 28_1_2025 10_50_19 PM](https://github.com/user-attachments/assets/4d1d7db4-28de-4c79-8f5a-63517c9c1fe1)
-  ![Flight Data System - Home - Google Chrome 28_1_2025 10_50_52 PM](https://github.com/user-attachments/assets/a59850cb-b083-4732-abd9-ac0069c3a868)
-  ![Screenshot 2025-01-29 000251](https://github.com/user-attachments/assets/9dabbe3d-5dc2-4a0c-89f8-7484637a11fa)
+**Web Application**
+
+![Flight Data System - Home - Google Chrome 28_1_2025 10_50_19 PM](https://github.com/user-attachments/assets/4d1d7db4-28de-4c79-8f5a-63517c9c1fe1)
+![Flight Data System - Home - Google Chrome 28_1_2025 10_50_52 PM](https://github.com/user-attachments/assets/a59850cb-b083-4732-abd9-ac0069c3a868)
+![Screenshot 2025-01-29 000251](https://github.com/user-attachments/assets/9dabbe3d-5dc2-4a0c-89f8-7484637a11fa)
 ![Screenshot 2025-01-29 000335](https://github.com/user-attachments/assets/68ea302d-3778-442a-89ee-141a6a132486)
 ![Screenshot 2025-01-29 000521](https://github.com/user-attachments/assets/48316c80-b5f9-4a95-a544-44e752e94007)
 ![Screenshot 2025-01-29 000538](https://github.com/user-attachments/assets/a4373df7-31cf-48e3-af75-0abab0859019)
 ![Screenshot 2025-01-29 000556](https://github.com/user-attachments/assets/4ef94bc3-b559-4f52-94ce-9470afb11779)
 
-  
-**Telegram Bot**  
-  
+**Telegram Bot**
+
 ![tele1](https://github.com/user-attachments/assets/7edfdafe-3285-4d13-b04a-6045f5c2d622)
 ![tele2](https://github.com/user-attachments/assets/1c46455d-1c8b-4072-856f-d369c509e852)
 ![tele6](https://github.com/user-attachments/assets/239b8077-7bdc-4a8a-9fc5-66c247dfef5e)
-
-
-
-
 
 ## References (Not less than 20)
 
@@ -373,7 +377,7 @@ GET http://localhost:8082/api/db3/flights/health
 
 17. Khullar, A. (2024, March 25). API design patterns and implementation. Medium. https://medium.com/@amitkhullaar/api-design-patterns-and-implementation-386c6b8946f7
 
-18. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html
+18. Spring Boot. Spring Boot :: Spring Boot. (n.d.). https://docs.spring.io/spring-boot/index.html
 
 19. MaybeBots. (n.d.). GitHub - MaybeBots/Bot-Status: A telegram bot that check alive status of telegram bots. GitHub. https://github.com/MaybeBots/Bot-Status
 
