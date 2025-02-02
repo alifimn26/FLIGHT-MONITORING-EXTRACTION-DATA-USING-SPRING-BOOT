@@ -153,7 +153,7 @@ docker pull mysql:8.0
 docker pull groupproject-thread-masters-main-app:latest
 docker pull groupproject-thread-masters-flight-api3:latest
 docker pull groupproject-thread-masters-flight-api2:latest
-docker pull groupproject-thread-masters-flight-api1:latest
+
 
 # Pull Telegram bot image
 docker pull alif2603/telegram-bot:1.0.0
