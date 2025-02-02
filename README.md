@@ -150,9 +150,13 @@ telegram.bot.username=threadmastersbot
 docker pull mysql:8.0
 
 # Pull Spring Boot application images
-docker pull threadmasters/flight-main:latest
-docker pull threadmasters/flight-api2:latest
-docker pull threadmasters/flight-api3:latest
+docker pull groupproject-thread-masters-main-app:latest
+docker pull groupproject-thread-masters-flight-api3:latest
+docker pull groupproject-thread-masters-flight-api2:latest
+docker pull groupproject-thread-masters-flight-api1:latest
+
+# Pull Telegram bot image
+docker pull alif2603/telegram-bot:1.0.0
 ```
 
 #### 3.2 Container Setup
